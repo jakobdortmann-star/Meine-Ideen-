@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meine Ideen</title>
+<style>
+:root{--bg:#f5f3ee;--card:#fff;--text:#22302b;--soft:#5d6b65;--main:#1f6b52;--line:#dcd8ce}
+@media(prefers-color-scheme:dark){:root{--bg:#141a18;--card:#1f2825;--text:#eef2f0;--soft:#a9b7b1;--main:#6fcfab;--line:#35413c}}
+*{box-sizing:border-box}
+body{margin:0 auto;max-width:640px;padding:20px 16px 40px;background:var(--bg);color:var(--text);font:17px/1.5 system-ui,sans-serif}
+h1{margin:0 0 12px}
+h2{margin:4px 0 8px;font-size:21px;line-height:1.25}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+button{font:inherit;font-size:15px;min-height:44px;padding:8px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--text);cursor:pointer}
+button.on{border-color:var(--main);color:var(--main);font-weight:700}
+article{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:14px}
+small{color:var(--soft)}
+.answer{display:block;width:100%;text-align:left;margin:8px 0}
+.right{border:2px solid #2e9e6b}
+.wrong{border:2px solid #d0574a}
+</style>
+</head>
+<body>
+<h1>Meine Ideen</h1>
+<nav id="nav"></nav>
+<main id="main"></main>
+
+<script>
+// Neue Karte: Block kopieren, neue id vergeben.
+// Im Quiz steht die richtige Antwort immer an erster Stelle.
+const cards = [
+{id:1,topic:"Gesundheit",title:"Schlaf ist keine Restzeit",
+ text:"Erwachsene sollten regelmäßig mindestens 7 Stunden pro Nacht schlafen. Dauerhaft weniger hängt unter anderem mit Bluthochdruck, Diabetes und Depressionen zusammen.",
+ tip:"Stell dir heute einen Wecker fürs Zubettgehen.",
+ source:"AASM und Sleep Research Society, 2015",
+ q:"Wie viel Schlaf wird Erwachsenen empfohlen?",
+ a:["Mindestens 7 Stunden","Mindestens 5 Stunden","Mindestens 10 Stunden"]},
+{id:2,topic:"Gesundheit",title:"Jede Bewegung zählt",
+ text:"Die WHO empfiehlt Erwachsenen 150 bis 300 Minuten moderate Bewegung pro Woche. Auch weniger ist besser als gar nichts.",
+ tip:"Geh heute 10 Minuten zügig spazieren.",
+ source:"WHO, Fact Sheet Physical Activity",
+ q:"Wie viel moderate Bewegung pro Woche empfiehlt die WHO mindestens?",
+ a:["150 Minuten","45 Minuten","600 Minuten"]},
+{id:3,topic:"Finanzen",title:"Erst der Notgroschen",
+ text:"Als Faustregel gelten zwei bis drei Monatsgehälter auf einem Tagesgeldkonto. So wirft dich eine kaputte Waschmaschine nicht gleich in die Schulden.",
+ tip:"Richte einen kleinen Dauerauftrag direkt nach dem Gehaltseingang ein.",
+ source:"Verbraucherzentrale, Stand Februar 2026",
+ q:"Wo ist ein Notgroschen gut aufgehoben?",
+ a:["Auf einem Tagesgeldkonto","In einer einzelnen Aktie","In einem 10-Jahres-Vertrag"]},
+{id:4,topic:"Finanzen",title:"Zeit schlägt Betrag",
+ text:"Beim Zinseszins bringen auch frühere Erträge wieder Erträge. 100 Euro im Monat ergeben bei angenommenen 5 % pro Jahr nach 30 Jahren rund 83.000 Euro, eingezahlt sind nur 36.000.",
+ tip:"Rechne dasselbe Beispiel einmal mit 20 Jahren durch.",
+ source:"Eigene Beispielrechnung ohne Steuern, Kosten und Inflation. Keine Garantie.",
+ q:"Was macht den Zinseszins so stark?",
+ a:["Erträge bringen neue Erträge","Die Zinsen steigen jedes Jahr","Der Staat verdoppelt Einzahlungen"]},
+{id:5,topic:"Geschichte",title:"Der Buchdruck verbreitet Wissen",
+ text:"Um 1450 druckte Gutenberg in Mainz mit beweglichen Metalllettern. Bücher ließen sich dadurch schneller und günstiger vervielfältigen, was später auch der Reformation half.",
+ tip:"Überlege: Welche Technik verändert heute, wer Wissen verbreiten kann?",
+ q:"In welcher Stadt druckte Gutenberg seine berühmte Bibel?",
+ a:["Mainz","Wien","Hamburg"]},
+{id:6,topic:"Geschichte",title:"Ein Zettel und die Mauer",
+ text:"Am 9. November 1989 sagte Günter Schabowski, die neue Reiseregelung gelte sofort. Tausende gingen zu den Grenzübergängen, die noch in derselben Nacht öffneten. Den Boden dafür hatten monatelange Proteste bereitet.",
+ tip:"Frag jemanden in deinem Umfeld nach Erinnerungen an diesen Abend.",
+ q:"Wann fiel die Berliner Mauer?",
+ a:["9. November 1989","3. Oktober 1990","17. Juni 1953"]},
+{id:7,topic:"Soziales",title:"Zuhören, bevor du löst",
+ text:"Viele Menschen wollen zuerst verstanden werden und erst danach Rat. Fasse kurz zusammen, was du gehört hast, bevor du etwas vorschlägst.",
+ tip:"Frag heute einmal: Willst du einen Rat oder soll ich zuhören?",
+ q:"Was hilft oft, bevor du einen Rat gibst?",
+ a:["Das Gehörte zusammenfassen","Von dir selbst erzählen","Schnell das Thema wechseln"]},
+{id:8,topic:"Soziales",title:"Ich statt du",
+ text:"Du kommst immer zu spät klingt wie ein Angriff. Ich ärgere mich, wenn ich lange warte beschreibt deine Sicht und lässt mehr Raum für ein Gespräch.",
+ tip:"Formuliere einen aktuellen Vorwurf als Ich-Botschaft um.",
+ q:"Welcher Satz ist eine Ich-Botschaft?",
+ a:["Ich fühle mich übergangen","Du hörst mir nie richtig zu","Ich finde, du bist egoistisch"]},
+{id:9,topic:"Denken & Lernen",title:"Abrufen statt nochmal lesen",
+ text:"Wer Wissen aktiv aus dem Gedächtnis holt, behält es meist besser als durch erneutes Lesen. Darum gehört zu jeder Karte eine Quizfrage.",
+ tip:"Schreib nach dem nächsten Artikel drei Punkte aus dem Kopf auf.",
+ q:"Was hilft dem Gedächtnis meist am besten?",
+ a:["Sich selbst abfragen","Den Text bunt markieren","Den Text nochmal lesen"]},
+{id:10,topic:"Denken & Lernen",title:"Such nach dem Gegenbeweis",
+ text:"Beim Bestätigungsfehler achten wir vor allem auf Informationen, die zu unserer Meinung passen. Widersprüche übersehen wir leichter oder reden sie klein.",
+ tip:"Such zu einer festen Überzeugung das beste Gegenargument.",
+ q:"Was ist der Bestätigungsfehler?",
+ a:["Passende Belege bevorzugen","Allen anderen sofort glauben","Entscheidungen lange aufschieben"]}
+];
+
+const $ = id => document.getElementById(id);
+const topics = ["Alle", ...new Set(cards.map(c => c.topic)), "Favoriten", "Quiz"];
+let view = "Alle", quiz = [], pos = 0, score = 0, favs = [];
+try { favs = JSON.parse(localStorage.getItem("favs")) || []; } catch (e) {}
+
+function shuffle(list) {
+  const a = [...list];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function button(label, onClick, cls = "") {
+  const b = document.createElement("button");
+  b.textContent = label;
+  b.className = cls;
+  b.onclick = onClick;
+  return b;
+}
+
+function startQuiz() { quiz = shuffle(cards); pos = 0; score = 0; }
+
+function toggleFav(id) {
+  favs = favs.includes(id) ? favs.filter(x => x !== id) : [...favs, id];
+  try { localStorage.setItem("favs", JSON.stringify(favs)); } catch (e) {}
+  render();
+}
+
+function render() {
+  $("nav").replaceChildren(...topics.map(t => button(t, () => {
+    view = t;
+    if (t === "Quiz") startQuiz();
+    render();
+  }, t === view ? "on" : "")));
+  $("main").replaceChildren();
+  view === "Quiz" ? showQuiz() : showCards();
+}
+
+function showCards() {
+  const list = cards.filter(c => view === "Alle" || c.topic === view ||
+    (view === "Favoriten" && favs.includes(c.id)));
+  if (!list.length) $("main").textContent = "Noch keine Favoriten gespeichert.";
+  list.forEach(c => {
+    const el = document.createElement("article");
+    el.innerHTML = `<small>${c.topic}</small><h2>${c.title}</h2><p>${c.text}</p>
+      <p><b>Probier es aus:</b> ${c.tip}</p>
+      ${c.source ? `<p><small>Quelle: ${c.source}</small></p>` : ""}`;
+    const saved = favs.includes(c.id);
+    el.append(button(saved ? "★ Gespeichert" : "☆ Speichern",
+      () => toggleFav(c.id), saved ? "on" : ""));
+    $("main").append(el);
+  });
+}
+
+function showQuiz() {
+  const el = document.createElement("article");
+  $("main").append(el);
+  if (pos >= quiz.length) {
+    el.innerHTML = `<h2>${score} von ${quiz.length} richtig</h2>`;
+    el.append(button("Nochmal spielen", () => { startQuiz(); render(); }));
+    return;
+  }
+  const c = quiz[pos];
+  el.innerHTML = `<small>Frage ${pos + 1} von ${quiz.length}</small><h2>${c.q}</h2>`;
+  const answers = shuffle(c.a).map(text => button(text, e => {
+    answers.forEach(b => {
+      b.disabled = true;
+      if (b.textContent === c.a[0]) b.classList.add("right");
+    });
+    if (text === c.a[0]) score++;
+    else e.currentTarget.classList.add("wrong");
+    el.append(button("Weiter", () => { pos++; render(); }));
+  }, "answer"));
+  el.append(...answers);
+}
+
+render();
+</script>
+</body>
+</html>
