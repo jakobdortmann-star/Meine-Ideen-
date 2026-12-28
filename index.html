@@ -30,6 +30,8 @@ small{color:var(--soft)}
 // Neue Karte: Block kopieren, neue id vergeben.
 // Im Quiz steht die richtige Antwort immer an erster Stelle.
 const cards = [
+
+// ---------- Gesundheit ----------
 {id:1,topic:"Gesundheit",title:"Schlaf ist keine Restzeit",
  text:"Erwachsene sollten regelmäßig mindestens 7 Stunden pro Nacht schlafen. Dauerhaft weniger hängt unter anderem mit Bluthochdruck, Diabetes und Depressionen zusammen.",
  tip:"Stell dir heute einen Wecker fürs Zubettgehen.",
@@ -42,18 +44,92 @@ const cards = [
  source:"WHO, Fact Sheet Physical Activity",
  q:"Wie viel moderate Bewegung pro Woche empfiehlt die WHO mindestens?",
  a:["150 Minuten","45 Minuten","600 Minuten"]},
-{id:3,topic:"Finanzen",title:"Erst der Notgroschen",
+{id:11,topic:"Gesundheit",title:"Fünf Hände voll",
+ text:"Die DGE empfiehlt mindestens 5 Portionen Obst und Gemüse am Tag. Dazu kommen mindestens 30 Gramm Ballaststoffe, etwa aus Vollkorn und Hülsenfrüchten.",
+ tip:"Ergänze deine nächste Mahlzeit um eine Portion Gemüse.",
+ source:"Deutsche Gesellschaft für Ernährung (DGE)",
+ q:"Wie viele Portionen Obst und Gemüse empfiehlt die DGE am Tag?",
+ a:["Mindestens 5","Mindestens 2","Mindestens 9"]},
+{id:12,topic:"Gesundheit",title:"Muskeln gehören dazu",
+ text:"Ausdauer ist nur die halbe Empfehlung. Die WHO rät Erwachsenen zusätzlich zu Kräftigung an mindestens 2 Tagen pro Woche.",
+ tip:"Mach heute zwei Runden Kniebeugen, so viele wie gut gehen.",
+ source:"WHO, Bewegungsempfehlungen 2020",
+ q:"An wie vielen Tagen pro Woche rät die WHO mindestens zu Kräftigung?",
+ a:["An 2 Tagen","An 5 Tagen","An 7 Tagen"]},
+{id:13,topic:"Gesundheit",title:"Hilfe holen ist klug",
+ text:"Schlechte Tage kennt jeder. Halten gedrückte Stimmung oder Interessenverlust etwa zwei Wochen oder länger an, ist ein Gespräch in der Arztpraxis sinnvoll.",
+ tip:"Überlege, mit wem du offen reden könntest, wenn es dir schlecht geht.",
+ source:"Orientiert an den üblichen Kriterien für Depressionen. Ersetzt keine Diagnose.",
+ q:"Ab wann sollte man anhaltend gedrückte Stimmung abklären lassen?",
+ a:["Nach etwa zwei Wochen","Nach etwa einem Jahr","Nur bei Schmerzen"]},
+
+// ---------- Geld: Grundlagen ----------
+{id:14,topic:"Geld: Grundlagen",title:"Versichere, was dich ruinieren kann",
+ text:"Wichtig ist Schutz vor Schäden, die deine Existenz bedrohen. Die Verbraucherzentrale nennt Kranken-, Privathaftpflicht- und Berufsunfähigkeitsversicherung.",
+ tip:"Prüfe heute, ob du eine Privathaftpflicht hast.",
+ source:"Verbraucherzentrale, November 2025",
+ q:"Welche Risiken solltest du zuerst versichern?",
+ a:["Existenzbedrohende Schäden","Kleine Schäden am Handy","Verspätungen im Urlaub"]},
+{id:15,topic:"Geld: Grundlagen",title:"So sicher ist dein Konto",
+ text:"Geht eine Bank in der EU pleite, sind Guthaben bis 100.000 Euro pro Person und Bank gesetzlich geschützt. Mehrere Konten bei derselben Bank zählen zusammen.",
+ tip:"Zähle zusammen, wie viel Geld bei welcher Bank liegt.",
+ source:"Entschädigungseinrichtung deutscher Banken, Finanztip",
+ q:"Wofür gelten die 100.000 Euro der Einlagensicherung?",
+ a:["Pro Person und Bank","Pro einzelnem Konto","Pro Familie und Jahr"]},
+
+// ---------- Geld: Sparen ----------
+{id:3,topic:"Geld: Sparen",title:"Erst der Notgroschen",
  text:"Als Faustregel gelten zwei bis drei Monatsgehälter auf einem Tagesgeldkonto. So wirft dich eine kaputte Waschmaschine nicht gleich in die Schulden.",
  tip:"Richte einen kleinen Dauerauftrag direkt nach dem Gehaltseingang ein.",
  source:"Verbraucherzentrale, Stand Februar 2026",
  q:"Wo ist ein Notgroschen gut aufgehoben?",
  a:["Auf einem Tagesgeldkonto","In einer einzelnen Aktie","In einem 10-Jahres-Vertrag"]},
-{id:4,topic:"Finanzen",title:"Zeit schlägt Betrag",
+{id:16,topic:"Geld: Sparen",title:"Bezahl dich zuerst",
+ text:"Wer spart, was am Monatsende übrig ist, spart oft nichts. Ein Dauerauftrag gleich nach dem Gehalt macht Sparen zur Gewohnheit.",
+ tip:"Starte mit einem Betrag, den du kaum merkst.",
+ q:"Wann sparst du am zuverlässigsten?",
+ a:["Direkt nach dem Gehalt","Am Ende des Monats","Nur bei Sonderzahlungen"]},
+{id:17,topic:"Geld: Sparen",title:"Steuerfreie Erträge nutzen",
+ text:"Kapitalerträge sind pro Jahr bis 1.000 Euro steuerfrei, bei gemeinsam veranlagten Paaren bis 2.000 Euro. Mit einem Freistellungsauftrag berücksichtigt die Bank das direkt.",
+ tip:"Prüfe in deiner Banking-App, ob ein Freistellungsauftrag eingerichtet ist.",
+ source:"DKB und VLH, Stand 2026",
+ q:"Wie hoch ist der Sparerpauschbetrag für Singles (Stand 2026)?",
+ a:["1.000 Euro","500 Euro","5.000 Euro"]},
+
+// ---------- Geld: Börse ----------
+{id:18,topic:"Geld: Börse",title:"Streuen statt wetten",
+ text:"Eine einzelne Aktie kann komplett wertlos werden. Ein weltweiter ETF verteilt das Risiko auf sehr viele Firmen und kostet meist wenig. Verluste sind trotzdem möglich.",
+ tip:"Sieh nach, wie viele Aktien in einem weltweiten Index stecken.",
+ source:"Verbraucherzentrale",
+ q:"Was ist der Hauptvorteil breiter Streuung?",
+ a:["Weniger Risiko durch Einzelfirmen","Garantierte Gewinne jedes Jahr","Schutz vor allen Kursverlusten"]},
+{id:19,topic:"Geld: Börse",title:"Börse braucht Zeit",
+ text:"Aktienmärkte können über viele Jahre schlecht laufen, auch zehn Jahre und länger. Geld, das du bald brauchst, gehört deshalb nicht in Aktien.",
+ tip:"Notiere bei jedem Sparziel, wann du das Geld brauchst.",
+ source:"Verbraucherzentrale",
+ q:"Welches Geld gehört eher nicht in Aktien?",
+ a:["Geld, das du bald brauchst","Geld für in 25 Jahren","Geld, das du länger entbehren kannst"]},
+
+// ---------- Geld: Wohlstand ----------
+{id:4,topic:"Geld: Wohlstand",title:"Zeit schlägt Betrag",
  text:"Beim Zinseszins bringen auch frühere Erträge wieder Erträge. 100 Euro im Monat ergeben bei angenommenen 5 % pro Jahr nach 30 Jahren rund 83.000 Euro, eingezahlt sind nur 36.000.",
  tip:"Rechne dasselbe Beispiel einmal mit 20 Jahren durch.",
  source:"Eigene Beispielrechnung ohne Steuern, Kosten und Inflation. Keine Garantie.",
  q:"Was macht den Zinseszins so stark?",
  a:["Erträge bringen neue Erträge","Die Zinsen steigen jedes Jahr","Der Staat verdoppelt Einzahlungen"]},
+{id:20,topic:"Geld: Wohlstand",title:"Teure Schulden zuerst",
+ text:"Kostet ein Kredit mehr Zinsen, als dein Erspartes bringt, verlierst du jeden Monat Geld. Schulden zurückzahlen ist dann oft die beste Geldanlage.",
+ tip:"Liste deine Schulden nach Zinssatz auf, die teuersten oben.",
+ source:"Verbraucherzentrale",
+ q:"Welche Schulden kosten dich pro geliehenem Euro am meisten?",
+ a:["Die mit dem höchsten Zins","Die mit der kürzesten Laufzeit","Die mit der kleinsten Summe"]},
+{id:21,topic:"Geld: Wohlstand",title:"Mehr Gehalt, gleiche Falle",
+ text:"Steigt das Einkommen, steigen oft auch die Ausgaben. Vermögen entsteht aus dem Abstand zwischen beidem, nicht aus dem Gehalt allein.",
+ tip:"Lege bei der nächsten Gehaltserhöhung die Hälfte davon automatisch zurück.",
+ q:"Woraus entsteht Vermögen vor allem?",
+ a:["Aus Einnahmen minus Ausgaben","Allein aus einem hohen Gehalt","Aus möglichst vielen Konten"]},
+
+// ---------- Geschichte ----------
 {id:5,topic:"Geschichte",title:"Der Buchdruck verbreitet Wissen",
  text:"Um 1450 druckte Gutenberg in Mainz mit beweglichen Metalllettern. Bücher ließen sich dadurch schneller und günstiger vervielfältigen, was später auch der Reformation half.",
  tip:"Überlege: Welche Technik verändert heute, wer Wissen verbreiten kann?",
@@ -64,6 +140,23 @@ const cards = [
  tip:"Frag jemanden in deinem Umfeld nach Erinnerungen an diesen Abend.",
  q:"Wann fiel die Berliner Mauer?",
  a:["9. November 1989","3. Oktober 1990","17. Juni 1953"]},
+{id:22,topic:"Geschichte",title:"Rom fiel nicht an einem Tag",
+ text:"476 wurde der weströmische Kaiser Romulus Augustulus abgesetzt. Das Reich war da schon lange geschwächt, und der Osten bestand noch fast 1.000 Jahre weiter.",
+ tip:"Überlege, welche Veränderung heute langsam und kaum bemerkt abläuft.",
+ q:"Welches Jahr gilt oft als Ende des Weströmischen Reichs?",
+ a:["476","1066","44 vor Christus"]},
+{id:23,topic:"Geschichte",title:"Frauen an die Wahlurne",
+ text:"In Deutschland wurde das Frauenwahlrecht im November 1918 eingeführt. Im Januar 1919 konnten Frauen erstmals auf nationaler Ebene wählen und gewählt werden.",
+ tip:"Such nach Marie Juchacz und ihrer Rede von 1919.",
+ q:"Wann wurde in Deutschland das Frauenwahlrecht eingeführt?",
+ a:["1918","1871","1949"]},
+{id:24,topic:"Geschichte",title:"13 Tage am Abgrund",
+ text:"Im Oktober 1962 brachten sowjetische Raketen auf Kuba die Welt an den Rand eines Atomkriegs. Gelöst wurde die Krise durch Verhandlungen und Zugeständnisse beider Seiten.",
+ tip:"Überlege, wo in einem Streit beide Seiten ihr Gesicht wahren könnten.",
+ q:"Wie endete die Kubakrise?",
+ a:["Durch beidseitige Zugeständnisse","Durch einen kurzen Atomkrieg","Durch den Austritt Kubas aus der UNO"]},
+
+// ---------- Soziales ----------
 {id:7,topic:"Soziales",title:"Zuhören, bevor du löst",
  text:"Viele Menschen wollen zuerst verstanden werden und erst danach Rat. Fasse kurz zusammen, was du gehört hast, bevor du etwas vorschlägst.",
  tip:"Frag heute einmal: Willst du einen Rat oder soll ich zuhören?",
@@ -74,6 +167,23 @@ const cards = [
  tip:"Formuliere einen aktuellen Vorwurf als Ich-Botschaft um.",
  q:"Welcher Satz ist eine Ich-Botschaft?",
  a:["Ich fühle mich übergangen","Du hörst mir nie richtig zu","Ich finde, du bist egoistisch"]},
+{id:25,topic:"Soziales",title:"Ein klares Nein",
+ text:"Ein freundliches Nein ist fairer als ein halbes Ja, das du später bereust. Lange Ausreden laden eher zum Verhandeln ein.",
+ tip:"Übe den Satz: Danke fürs Fragen, das schaffe ich diesmal nicht.",
+ q:"Was macht ein gutes Nein aus?",
+ a:["Freundlich, kurz und klar","Lang und mit vielen Gründen","Ein Vielleicht ohne Antwort"]},
+{id:26,topic:"Soziales",title:"Entschuldigen ohne Aber",
+ text:"Eine gute Entschuldigung benennt, was du getan hast, erkennt die Wirkung an und sagt, was du änderst. Ein Aber macht daraus schnell eine Rechtfertigung.",
+ tip:"Gibt es jemanden, dem du noch eine Entschuldigung schuldest?",
+ q:"Was schwächt eine Entschuldigung?",
+ a:["Ein nachgeschobenes Aber","Den Fehler klar benennen","Sagen, was du änderst"]},
+{id:27,topic:"Soziales",title:"Freundschaft lebt von Kleinem",
+ text:"Freundschaften schlafen selten im Streit ein, oft fehlt einfach der Kontakt. Eine kurze Nachricht zählt mehr als das perfekte Treffen, das nie stattfindet.",
+ tip:"Schreib heute jemandem, von dem du lange nichts gehört hast.",
+ q:"Was hält Freundschaften oft am Leben?",
+ a:["Regelmäßige kleine Kontakte","Seltene große Geschenke","Immer derselben Meinung sein"]},
+
+// ---------- Denken & Lernen ----------
 {id:9,topic:"Denken & Lernen",title:"Abrufen statt nochmal lesen",
  text:"Wer Wissen aktiv aus dem Gedächtnis holt, behält es meist besser als durch erneutes Lesen. Darum gehört zu jeder Karte eine Quizfrage.",
  tip:"Schreib nach dem nächsten Artikel drei Punkte aus dem Kopf auf.",
@@ -83,7 +193,22 @@ const cards = [
  text:"Beim Bestätigungsfehler achten wir vor allem auf Informationen, die zu unserer Meinung passen. Widersprüche übersehen wir leichter oder reden sie klein.",
  tip:"Such zu einer festen Überzeugung das beste Gegenargument.",
  q:"Was ist der Bestätigungsfehler?",
- a:["Passende Belege bevorzugen","Allen anderen sofort glauben","Entscheidungen lange aufschieben"]}
+ a:["Passende Belege bevorzugen","Allen anderen sofort glauben","Entscheidungen lange aufschieben"]},
+{id:28,topic:"Denken & Lernen",title:"Verteilen schlägt Pauken",
+ text:"Viermal 15 Minuten über mehrere Tage bringen langfristig meist mehr als eine Stunde am Stück. Die Pausen machen das Erinnern schwerer und dadurch wirksamer.",
+ tip:"Spiel das Quiz morgen und in einer Woche noch einmal.",
+ q:"Wie lernst du langfristig meist besser?",
+ a:["In Etappen über mehrere Tage","Alles an einem langen Abend","Nur kurz vor der Prüfung"]},
+{id:29,topic:"Denken & Lernen",title:"Wenn, dann",
+ text:"Vorsätze scheitern oft daran, dass sie vage sind. Ein Wenn-dann-Plan knüpft das Verhalten an einen festen Moment, zum Beispiel: Wenn der Kaffee läuft, lese ich eine Karte.",
+ tip:"Formuliere für einen Vorsatz einen Wenn-dann-Satz.",
+ q:"Was ist ein guter Wenn-dann-Plan?",
+ a:["Wenn ich heimkomme, gehe ich 10 Minuten raus","Wenn es passt, mache ich mehr Sport","Wenn ich Lust habe, lebe ich gesünder"]},
+{id:30,topic:"Denken & Lernen",title:"Vorbei ist vorbei",
+ text:"Oft machen wir weiter, nur weil schon viel Zeit oder Geld drinsteckt. Das ist aber in jedem Fall weg. Entscheidend ist, was sich ab jetzt lohnt.",
+ tip:"Frag dich bei einem zähen Projekt: Würde ich heute neu damit anfangen?",
+ q:"Was sollte bei der Entscheidung über ein Projekt zählen?",
+ a:["Der Nutzen ab jetzt","Das bereits gezahlte Geld","Die schon investierte Zeit"]}
 ];
 
 const $ = id => document.getElementById(id);
@@ -108,7 +233,8 @@ function button(label, onClick, cls = "") {
   return b;
 }
 
-function startQuiz() { quiz = shuffle(cards); pos = 0; score = 0; }
+// 10 zufällige Fragen pro Runde
+function startQuiz() { quiz = shuffle(cards).slice(0, 10); pos = 0; score = 0; }
 
 function toggleFav(id) {
   favs = favs.includes(id) ? favs.filter(x => x !== id) : [...favs, id];
